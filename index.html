@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 29th Birthday May Myat Thwe</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff0f5;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    .instruction {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #ff69b4;
+    }
+    .balloon {
+      width: 80px;
+      height: 100px;
+      background: pink;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      bottom: -120px;
+      cursor: pointer;
+      box-shadow: inset -4px -8px 0 rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+    .balloon:active {
+      transform: scale(1.2);
+    }
+    .message {
+      font-size: 20px;
+      color: #444;
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="instruction">Happy 29th Birthday May Myat Thwe</div>
+  <div id="messages"></div>
+  <audio id="birthday-audio" src="happy-birthday-254480.mp3" preload="auto"></audio>
+  <script>
+    const messages = [
+      "Happy Birthday, My Dearest One 🌸",
+      "May Myat Thwe, today is all about you!",
+      "I hope your day is filled with laughter and smiles.",
+      "Sweet memories and a little extra cake too 🎂💕",
+      "You deserve all the happiness in the world.",
+      "May this new year be full of love and calm moments.",
+      "Beautiful surprises await you — enjoy every one!",
+      "You’re a gift to everyone around you 💖",
+      "Here’s to your 29th being the best yet! 🎉"
+    ];
+
+    const audio = document.getElementById("birthday-audio");
+    const container = document.body;
+    const messageBox = document.getElementById("messages");
+
+    let poppedCount = 0;
+
+    function createBalloon(i) {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = `${10 + i * 10}%`;
+      balloon.style.backgroundColor = `hsl(${i * 40}, 80%, 75%)`;
+
+      setTimeout(() => {
+        container.appendChild(balloon);
+        animateBalloon(balloon);
+      }, i * 800);
+
+      balloon.addEventListener("click", () => {
+        balloon.remove();
+        if (poppedCount === 0) {
+          audio.play();
+        }
+        showMessage(messages[poppedCount]);
+        poppedCount++;
+      });
+    }
+
+    function showMessage(text) {
+      const msg = document.createElement("div");
+      msg.className = "message";
+      msg.innerText = text;
+      messageBox.appendChild(msg);
+      setTimeout(() => (msg.style.opacity = 1), 100);
+    }
+
+    function animateBalloon(balloon) {
+      let pos = -120;
+      const move = () => {
+        pos += 1;
+        balloon.style.bottom = `${pos}px`;
+        if (pos < window.innerHeight) {
+          requestAnimationFrame(move);
+        }
+      };
+      move();
+    }
+
+    for (let i = 0; i < 9; i++) {
+      createBalloon(i);
+    }
+  </script>
+</body>
+</html>
